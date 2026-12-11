@@ -25,6 +25,7 @@ vim.opt.background = "light"
 -- Search
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.ignorecase = true
 
 -- Indentation
 vim.opt.smartindent = true
@@ -40,10 +41,3 @@ vim.opt.splitbelow = true
 -- Performance
 vim.opt.undofile = true
 vim.opt.updatetime = 250
-
-vim.filetype.add({
-	extension = {
-		pl = "prolog",
-		prolog = "prolog",
-	},
-})
