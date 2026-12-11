@@ -51,6 +51,21 @@ vim.lsp.config["prolog_lsp"] = {
 	},
 }
 
+vim.lsp.config["pylsp"] = {
+    settings = {
+        pylsp = {
+            plugins = {
+                pycodestyle = {
+                    -- Option A: raise the limit
+                    -- maxLineLength = 100,
+                    -- Option B: or turn off just this error code
+                    ignore = { "E501" },
+                },
+            },
+        },
+    },
+}
+
 vim.lsp.enable({
 	"lua_ls",
 	"clangd",
