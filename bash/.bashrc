@@ -18,12 +18,9 @@ export HISTSIZE=-1
 export HISTFILESIZE=-1
 export HISTTIMEFORMAT="%F %T "
 
-# Merge history across sessions
-if [ -n "$PROMPT_COMMAND" ]; then
-    export PROMPT_COMMAND="history -a; history -n; ${PROMPT_COMMAND%;};"
-else
-    export PROMPT_COMMAND="history -a; history -n"
-fi
+# Keep history in sync across interactive shells without exporting
+# a possibly stale VS Code prompt hook to child shells.
+PROMPT_COMMAND='history -a; history -n'
 
 shopt -s histappend
 shopt -s cmdhist
@@ -85,11 +82,10 @@ alias ll="ls --color=always -lhA"
 alias rm="rm -i"
 alias tree="tree -C"
 alias df="df -h"
-alias cat="bat --style plain --pager never"
-alias less="bat --style plain"
+alias cat="batcat --style plain --pager never"
+alias less="batcat --style plain"
 alias free="free -m"
-alias e="/usr/sbin/nvim"
-alias vim="/usr/sbin/nvim"
+alias e="nvim"
 
 ############################
 # FZF
@@ -119,10 +115,10 @@ fi
 
 # User-local binaries
 [ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH"
-[ -d "$HOME/sbin" ] && PATH="$HOME/sbin:$PATH"
+[ -d "$HOME/bin" ] && PATH="$HOME/bin:$PATH"
 
 # System admin binaries
-[ -d "/usr/sbin" ] && PATH="/usr/sbin:$PATH"
+[ -d "/usr/bin" ] && PATH="/usr/bin:$PATH"
 
 # Nix profiles
 [ -d "$HOME/nix/var/nix/profiles/default/bin" ] && PATH="$HOME/nix/var/nix/profiles/default/bin:$PATH"
@@ -146,44 +142,29 @@ export CC="clang"
 export CXX="clang++"
 
 ############################
-# DEFAULT TOOLS
-############################
-
-# Neovim as default editor
-export VISUAL="/usr/bin/nvim"
-export EDITOR="/usr/bin/nvim-qt"
-
-# Use Neovim as man pager
-export MANPAGER="$HOME/.local/share/bob/nvim-bin/nvim +Man!"
-
-
-############################
 # LANGUAGE TOOLCHAINS
 ############################
-
-# GHC / Haskell tooling
-[ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env"
-[ -f "/home/dimskomex/.ghcup/env" ] && . "/home/dimskomex/.ghcup/env" # ghcup-env
 
 ############################
 # Keybinds
 ############################
 
 bind -x '"\C-g":tmux'
-export PYENV_ROOT="$HOME/.pyenv"
-command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
 
 get_hex_x64() {
     rasm2 -a x86 -b 64 "$1" \
     | sed 's/../\\x&/g'
 }
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-
-# This loads nvm bash_completion
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+# Nix
+if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+  . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+fi
+alias nix="/nix/var/nix/profiles/default/bin/nix"
+# End Nix
 
 # opencode
 export PATH=/home/dimskomex/.opencode/bin:$PATH
+
+export VISUAL="nvim"
+export EDITOR="nvim-gtk"

@@ -8,6 +8,7 @@ vim.pack.add({
 	{ src = "https://github.com/ibhagwan/fzf-lua" },
 	{ src = "https://github.com/nvim-mini/mini.pick" },
 	{ src = "https://github.com/folke/snacks.nvim" },
+	{ src = "https://github.com/f-person/git-blame.nvim" },
 })
 
 require("gitsigns").setup({
@@ -20,5 +21,13 @@ require("gitsigns").setup({
 		untracked = { text = "┆" },
 	},
 })
+
+require('gitblame').setup {
+    event = "VeryLazy",
+    enabled = true,
+    message_template = " <summary> • <date> • <author> • <<sha>>",
+    date_format = "%m-%d-%Y %H:%M:%S",
+    virtual_text_column = 1,
+}
 
 vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>")
