@@ -1,0 +1,44 @@
+{
+    "workbench.colorTheme": "Vesper",
+    "editor.minimap.enabled": false,
+    "workbench.activityBar.location": "hidden",
+    "workbench.sideBar.location": "right",
+    "window.commandCenter": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "editor.lineNumbers": "relative",
+    "breadcrumbs.enabled": false,
+    "editor.stickyScroll.enabled": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "window.menuBarVisibility": "compact",
+    "workbench.tree.renderIndentGuides": "none",
+    "editor.cursorSurroundingLines": 100,
+    "editor.cursorSurroundingLinesStyle": "all",
+    "security.workspace.trust.enabled": false,
+    "editor.glyphMargin": false,
+    "editor.fontSize": 19,
+    "files.autoSave": "afterDelay",
+    "terminal.integrated.fontSize": 18,
+    "terminal.integrated.fontFamily": "GohuFont uni14 Nerd Font Mono",
+    "editor.fontFamily": "GohuFont uni14 Nerd Font",
+    "workbench.startupEditor": "none",
+    "editor.guides.indentation": false,
+    "git-blame.config.showBlameInline": false,
+    "workbench.colorCustomizations": {
+        "scrollbarSlider.background": "#00000000",
+        "scrollbarSlider.hoverBackground": "#00000000"
+    },
+    "vim.useSystemClipboard": true,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "<space>",
+                "f"
+            ],
+            "commands": [
+                "workbench.action.quickOpen"
+            ]
+        }
+    ]
+}
