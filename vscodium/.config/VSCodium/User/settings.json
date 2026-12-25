@@ -39,6 +39,20 @@
             "commands": [
                 "workbench.action.quickOpen"
             ]
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "n"
+            ],
+            "commands": [
+                "editor.action.rename"
+            ]
         }
-    ]
+    ],
+    "editor.suggest.showIcons": false,
+    "workbench.editor.showIcons": false,
+    "outline.icons": false,
+    "workbench.iconTheme": null
 }
