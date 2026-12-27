@@ -49,7 +49,25 @@
             "commands": [
                 "editor.action.rename"
             ]
-        }
+        },
+        {
+            "before": [
+                "g",
+                "r",
+                "a"
+            ],
+            "commands": [
+                "editor.action.quickFix"
+            ]
+        },
+        {
+            "before": [
+                "K"
+            ],
+            "commands": [
+                "editor.action.showHover"
+            ]
+        },
     ],
     "editor.suggest.showIcons": false,
     "workbench.editor.showIcons": false,
